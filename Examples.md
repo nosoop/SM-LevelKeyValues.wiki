@@ -11,8 +11,9 @@ public Action LevelEntity_OnEntityKeysParsed(LevelEntityKeyValues entity) {
 		return Plugin_Stop;
 	}
 	
-	// swap intel teams around
-	if (StrEqual(classname, "item_teamflag")) {
+	// swap intel teams and capture zones around
+	// make sure you're on CTF first though
+	if (StrEqual(classname, "item_teamflag") || StrEqual(classname, "func_capturezone")) {
 		switch (entity.GetNum("TeamNum")) {
 			case TFTeam_Red: {
 				entity.Remove("TeamNum");

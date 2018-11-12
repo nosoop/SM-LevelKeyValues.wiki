@@ -1,6 +1,8 @@
 Here are some examples of what Level KeyValues is capable of:
 
-```
+```sourcepawn
+// global forward that gets called after a block of key/value pairs comprising an entity is parsed
+// any return value other than Plugin_Stop will add the block to the level entity list to be serialized later
 public Action LevelEntity_OnEntityKeysParsed(LevelEntityKeyValues entity) {
 	char classname[64];
 	entity.GetString("classname", classname, sizeof(classname));
@@ -29,7 +31,8 @@ public Action LevelEntity_OnEntityKeysParsed(LevelEntityKeyValues entity) {
 }
 ```
 
-```
+```sourcepawn
+// global forward that gets called once all entity blocks are parsed, you may do things with the entire list
 public void LevelEntity_OnAllEntitiesParsed() {
 	LevelEntityKeyValues hostage = new LevelEntityKeyValues();
 
